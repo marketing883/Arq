@@ -291,7 +291,7 @@ export function JobForm({
 
       <Field
         label="Notification email"
-        hint="Optional. New applications for this role also notify this address, in addition to the default recruiting inbox (rmg.india@aciinfotech.com)."
+        hint="Optional. New applications for this role also notify this address, in addition to the default recruiting inbox (recruitment@thearq.ai)."
       >
         <input
           type="email"

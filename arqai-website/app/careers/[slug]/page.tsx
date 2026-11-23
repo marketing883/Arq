@@ -604,7 +604,7 @@ export default function JobDetailPage({ params }: { params: { slug: string } }) 
 
                   {submitStatus === "error" && (
                     <div className="v5-form-error">
-                      {serverError || "Something went wrong. Please try again or email us at hello@thearq.ai."}
+                      {serverError || "Something went wrong. Please try again or email us at recruitment@thearq.ai."}
                     </div>
                   )}
 

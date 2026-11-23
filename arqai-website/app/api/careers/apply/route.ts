@@ -20,7 +20,9 @@ const ALLOWED_MIME = new Set([
 ]);
 const ALLOWED_EXT = /\.(pdf|doc|docx)$/i;
 
-const NOTIFY_TO = process.env.CAREERS_NOTIFY_TO || "rmg.india@aciinfotech.com";
+// Every application notifies the recruiting inbox, with the candidate's
+// details in the body and the resume attached.
+const NOTIFY_TO = process.env.CAREERS_NOTIFY_TO || "recruitment@thearq.ai";
 const NOTIFY_FROM = process.env.CAREERS_NOTIFY_FROM || "ArqAI Careers <no-reply@thearq.ai>";
 const SCREENING_COLUMNS = new Set([
   "total_experience",
@@ -258,7 +260,7 @@ export async function POST(request: NextRequest) {
   if (uploadErr) {
     console.error("[careers/apply] storage upload failed", uploadErr);
     return NextResponse.json(
-      { error: "Resume upload failed. Please try again or email rmg.india@aciinfotech.com directly." },
+      { error: "Resume upload failed. Please try again or email recruitment@thearq.ai directly." },
       { status: 500 }
     );
   }
@@ -408,7 +410,9 @@ export async function POST(request: NextRequest) {
         recipients.push(jobNotifyEmail);
       }
 
-      await resend.emails.send({
+      // Resend v3 reports API failures in the result instead of throwing, so
+      // check it: otherwise a rejected send is marked as notified.
+      const { error: sendErr } = await resend.emails.send({
         from: NOTIFY_FROM,
         to: recipients,
         reply_to: data.email,
@@ -422,11 +426,17 @@ export async function POST(request: NextRequest) {
           },
         ],
       });
+      if (sendErr) {
+        throw new Error(`Resend rejected the notification: ${sendErr.name}: ${sendErr.message}`);
+      }
 
       await client
         .from("job_applications")
         .update({ notified_at: new Date().toISOString() })
         .eq("id", inserted.id);
+      console.log(
+        `[careers/apply] notified ${recipients.join(", ")} for application ${inserted.id}`
+      );
     } else {
       console.warn("[careers/apply] RESEND_API_KEY missing; skipping notification email");
     }
