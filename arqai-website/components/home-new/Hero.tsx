@@ -1,9 +1,12 @@
 import Link from "next/link";
 import { ArrowUpRight, Check } from "lucide-react";
-import AcceleratorMatrix from "./AcceleratorMatrix";
+import OrbitVisual from "./hero-options/OrbitVisual";
+import PillarsVisual from "./hero-options/PillarsVisual";
+import GalleryVisual from "./hero-options/GalleryVisual";
+import type { HeroOption } from "./HeroOptionSwitcher";
 import { hero } from "./content";
 
-export default function Hero() {
+export default function Hero({ option = "a" }: { option?: HeroOption }) {
   return (
     <section className="relative overflow-hidden bg-white">
       <div
@@ -51,7 +54,7 @@ export default function Hero() {
           </ul>
         </div>
 
-        <AcceleratorMatrix />
+        {option === "b" ? <PillarsVisual /> : option === "c" ? <GalleryVisual /> : <OrbitVisual />}
       </div>
     </section>
   );
