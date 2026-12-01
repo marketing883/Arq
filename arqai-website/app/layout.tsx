@@ -15,6 +15,11 @@ import { SITE_URL } from "@/lib/site";
 
 const GTM_ID = "GTM-ND8HXL7Z";
 
+// The "Ask ArqAI" chat widget is switched off for now. To bring it back, set
+// NEXT_PUBLIC_CHAT_WIDGET_ENABLED=true in the server's .env.local and rebuild
+// (read at build time). The /api/chat route itself is untouched.
+const CHAT_WIDGET_ENABLED = process.env.NEXT_PUBLIC_CHAT_WIDGET_ENABLED === "true";
+
 export const metadata: Metadata = {
   title: {
     default: "ArqAI Labs | Production AI for enterprise operations",
@@ -133,7 +138,7 @@ export default function RootLayout({
           <MorphProvider>
             {children}
             <ContentMorpher />
-            <ChatWidget />
+            {CHAT_WIDGET_ENABLED && <ChatWidget />}
             <CookieConsent />
             <Tracker />
             <GTMConsentHandler />
