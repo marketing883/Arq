@@ -4,8 +4,8 @@ import { ACCELERATOR_ICONS } from "../icons";
 import "./orbit.css";
 
 // Option A: "Orbit". ArqAI at the core, the four vertical accelerators on the
-// inner ring, the seven horizontal accelerators on the outer ring. Light and
-// static, so the whole library reads at a glance.
+// inner ring, the seven horizontal accelerators on the outer ring. The names
+// stay put (only gentle motion, see orbit.css), so the library reads at a glance.
 const INNER_R = 25; // % of the stage
 const OUTER_R = 42;
 
@@ -21,22 +21,22 @@ export default function OrbitVisual() {
 
   return (
     <figure className="relative mx-auto w-full max-w-[600px]">
-      <div className="orbit-live relative aspect-square w-full [--orx:32%] [--ory:43%] sm:[--orx:42%] sm:[--ory:42%]">
+      {/* Sizes inside the stage follow the stage's own width (container query
+          units), not the browser window, so the picture keeps its proportions
+          at any screen size, zoom level or display scaling. */}
+      <div className="orbit-live relative aspect-square w-full [container-type:inline-size]">
         {/* Soft glow and rings */}
         <div
           className="orbit-breathe pointer-events-none absolute inset-[6%] rounded-full bg-[radial-gradient(circle_at_50%_50%,rgba(208,244,56,0.30),rgba(208,244,56,0.06)_45%,transparent_70%)] blur-2xl"
           aria-hidden="true"
         />
-        <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full" aria-hidden="true">
-          <ellipse cx="50" cy="50" rx="32" ry="43" className="sm:hidden" fill="none" stroke="rgba(42,67,184,0.22)" strokeWidth="0.35" strokeDasharray="0.8 1.4" />
+        <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full overflow-visible" aria-hidden="true">
           {/* Outer ring turns slowly clockwise, with a lime light travelling on it */}
-          <g className="hidden sm:block">
-            <circle cx="50" cy="50" r={OUTER_R} className="orbit-rotate" style={{ ["--orbit-speed" as string]: "90s" }} fill="none" stroke="rgba(42,67,184,0.22)" strokeWidth="0.35" strokeDasharray="0.8 1.4" />
-            <g className="orbit-rotate" style={{ ["--orbit-speed" as string]: "22s" }}>
-              <circle cx="50" cy="50" r={OUTER_R} fill="none" stroke="none" />
-              <circle cx="50" cy={50 - OUTER_R} r="1.1" fill="#d0f438" />
-              <circle cx="50" cy={50 - OUTER_R} r="2.6" fill="rgba(208,244,56,0.25)" />
-            </g>
+          <circle cx="50" cy="50" r={OUTER_R} className="orbit-rotate" style={{ ["--orbit-speed" as string]: "90s" }} fill="none" stroke="rgba(42,67,184,0.22)" strokeWidth="0.35" strokeDasharray="0.8 1.4" />
+          <g className="orbit-rotate" style={{ ["--orbit-speed" as string]: "22s" }}>
+            <circle cx="50" cy="50" r={OUTER_R} fill="none" stroke="none" />
+            <circle cx="50" cy={50 - OUTER_R} r="1.1" fill="#d0f438" />
+            <circle cx="50" cy={50 - OUTER_R} r="2.6" fill="rgba(208,244,56,0.25)" />
           </g>
           {/* Inner ring turns the other way, with a blue light */}
           <circle cx="50" cy="50" r={INNER_R} fill="rgba(255,255,255,0.55)" />
@@ -55,7 +55,7 @@ export default function OrbitVisual() {
         <div className="absolute left-1/2 top-1/2 flex aspect-square w-[25%] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full bg-[#0b1020] shadow-[0_30px_60px_-24px_rgba(11,16,32,0.75)] ring-4 ring-white">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/img/arq-ai-logo-white.svg" alt="ArqAI" className="w-[62%]" />
-          <span className="mt-1 text-[clamp(7px,1.4vw,9.5px)] font-bold uppercase tracking-[0.18em] text-[#d0f438]">
+          <span className="mt-1 text-[clamp(6.5px,1.55cqw,9.5px)] font-bold uppercase tracking-[0.18em] text-[#d0f438]">
             Accelerators
           </span>
         </div>
@@ -65,42 +65,52 @@ export default function OrbitVisual() {
           const Icon = ACCELERATOR_ICONS[item.id];
           const p = polar(innerAngles[i], INNER_R);
           return (
-            <Link
+            <span
               key={item.id}
-              href={item.href}
-              title={item.description}
-              className="orbit-float absolute flex -translate-x-1/2 -translate-y-1/2 items-center gap-[0.4em] whitespace-nowrap rounded-full bg-[#d0f438] py-[0.45em] pl-[0.45em] pr-[0.9em] text-[clamp(9.5px,2.1vw,13.5px)] font-semibold text-[#0b1020] shadow-[0_14px_30px_-14px_rgba(120,150,10,0.9)] transition-transform duration-300 hover:scale-105"
-              style={{ left: `${p.left}%`, top: `${p.top}%`, animationDelay: `${-i * 1.3}s` }}
+              className="absolute"
+              style={{ left: `${p.left}%`, top: `${p.top}%`, translate: "-50% -50%" }}
             >
-              <span className="flex h-[2em] w-[2em] items-center justify-center rounded-full bg-[#0b1020] text-[#d0f438]">
-                <Icon className="h-[1.1em] w-[1.1em]" strokeWidth={2} aria-hidden="true" />
-              </span>
-              {item.name}
-            </Link>
+              <Link
+                href={item.href}
+                title={item.description}
+                className="orbit-float flex items-center gap-[0.4em] whitespace-nowrap rounded-full bg-[#d0f438] py-[0.45em] pl-[0.45em] pr-[0.9em] text-[clamp(8.5px,2.25cqw,13.5px)] font-semibold text-[#0b1020] shadow-[0_14px_30px_-14px_rgba(120,150,10,0.9)] transition-[box-shadow,filter] duration-300 hover:shadow-[0_18px_36px_-12px_rgba(120,150,10,1)] hover:brightness-105"
+                style={{ animationDelay: `${-i * 1.3}s` }}
+              >
+                <span className="flex h-[2em] w-[2em] items-center justify-center rounded-full bg-[#0b1020] text-[#d0f438]">
+                  <Icon className="h-[1.1em] w-[1.1em]" strokeWidth={2} aria-hidden="true" />
+                </span>
+                {item.name}
+              </Link>
+            </span>
           );
         })}
 
-        {/* Outer ring: horizontal accelerators */}
+        {/* Outer ring: horizontal accelerators. Each chip is anchored so it
+            grows inward from the ring (right-side chips extend left, left-side
+            chips extend right), which keeps every chip inside the picture. */}
         {horizontal.items.map((item, i) => {
           const Icon = ACCELERATOR_ICONS[item.id];
-          const a = (outerAngles[i] * Math.PI) / 180;
+          const p = polar(outerAngles[i], OUTER_R);
+          const cos = Math.cos((outerAngles[i] * Math.PI) / 180);
+          const tx = -(50 + 50 * cos);
           return (
-            <Link
+            <span
               key={item.id}
-              href={item.href}
-              title={item.description}
-              className="orbit-float absolute flex -translate-x-1/2 -translate-y-1/2 items-center gap-[0.4em] whitespace-nowrap rounded-full border border-gray-200/80 bg-white py-[0.45em] pl-[0.45em] pr-[0.9em] text-[clamp(9.5px,2.1vw,13.5px)] font-semibold text-gray-900 shadow-[0_14px_30px_-16px_rgba(11,16,32,0.35)] transition-transform duration-300 hover:scale-105"
-              style={{
-                left: `calc(50% + var(--orx) * ${Math.cos(a).toFixed(4)})`,
-                top: `calc(50% + var(--ory) * ${Math.sin(a).toFixed(4)})`,
-                animationDelay: `${-0.6 - i * 0.8}s`,
-              }}
+              className="absolute"
+              style={{ left: `${p.left}%`, top: `${p.top}%`, translate: `${tx.toFixed(1)}% -50%` }}
             >
-              <span className="flex h-[2em] w-[2em] items-center justify-center rounded-full bg-[#2a43b8] text-white">
-                <Icon className="h-[1.1em] w-[1.1em]" strokeWidth={2} aria-hidden="true" />
-              </span>
-              {item.name}
-            </Link>
+              <Link
+                href={item.href}
+                title={item.description}
+                className="orbit-float flex items-center gap-[0.4em] whitespace-nowrap rounded-full border border-gray-200/80 bg-white py-[0.45em] pl-[0.45em] pr-[0.9em] text-[clamp(8.5px,2.25cqw,13.5px)] font-semibold text-gray-900 shadow-[0_14px_30px_-16px_rgba(11,16,32,0.35)] transition-[box-shadow,border-color] duration-300 hover:border-gray-300 hover:shadow-[0_18px_36px_-14px_rgba(11,16,32,0.45)]"
+                style={{ animationDelay: `${-0.6 - i * 0.8}s` }}
+              >
+                <span className="flex h-[2em] w-[2em] items-center justify-center rounded-full bg-[#2a43b8] text-white">
+                  <Icon className="h-[1.1em] w-[1.1em]" strokeWidth={2} aria-hidden="true" />
+                </span>
+                {item.name}
+              </Link>
+            </span>
           );
         })}
       </div>
