@@ -13,9 +13,7 @@ import {
   TrendingUp,
 } from "lucide-react";
 import { acceleratorsSection, capabilities, introducing } from "./content";
-import SplitPanels from "./accelerator-options/SplitPanels";
 import Spotlight from "./accelerator-options/Spotlight";
-import GlowGrid from "./accelerator-options/GlowGrid";
 
 export function Eyebrow({ children, dark = false }: { children: React.ReactNode; dark?: boolean }) {
   return (
@@ -103,12 +101,10 @@ export function Introducing() {
 }
 
 /* ------------------------------------------------------------------ */
-/* 03. AI Accelerators: three layouts under review (see accelerator-options) */
+/* 03. AI Accelerators: names in two groups, the chosen one in a spotlight */
 /* ------------------------------------------------------------------ */
 
-export type AcceleratorLayout = "1" | "2" | "3";
-
-export function Accelerators({ layout = "1" }: { layout?: AcceleratorLayout }) {
+export function Accelerators() {
   const s = acceleratorsSection;
   return (
     <section id="ai-accelerators" className="scroll-mt-24 bg-[#f5f6f8]">
@@ -132,7 +128,7 @@ export function Accelerators({ layout = "1" }: { layout?: AcceleratorLayout }) {
           {s.approachesTitle}
         </h3>
         <div className="mt-8">
-          {layout === "2" ? <Spotlight /> : layout === "3" ? <GlowGrid /> : <SplitPanels />}
+          <Spotlight />
         </div>
 
         <p className="mt-12 max-w-3xl text-[16.5px] leading-relaxed text-gray-600">{s.closing}</p>
