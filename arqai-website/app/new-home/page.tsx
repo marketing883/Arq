@@ -8,7 +8,7 @@ import { Accelerators, Capabilities, Introducing } from "@/components/home-new/S
 import Fabric from "@/components/home-new/Fabric";
 import WhyArqai from "@/components/home-new/WhyArqai";
 import { Closing, HowWeWork } from "@/components/home-new/HowWeWork";
-import LayoutSwitcher, { parseAcceleratorLayout } from "@/components/home-new/LayoutSwitcher";
+import LayoutSwitcher, { parseAcceleratorLayout, parseHeroBackground } from "@/components/home-new/LayoutSwitcher";
 import "@/components/v6/v6.css";
 
 // Draft of the new homepage for review on the staging site only.
@@ -30,13 +30,14 @@ function isStagingHost() {
   return false;
 }
 
-export default function NewHomePage({ searchParams }: { searchParams: { acc?: string | string[] } }) {
+export default function NewHomePage({ searchParams }: { searchParams: { acc?: string | string[]; bg?: string | string[] } }) {
   if (!isStagingHost()) notFound();
   const accLayout = parseAcceleratorLayout(searchParams.acc);
+  const heroBg = parseHeroBackground(searchParams.bg);
   return (
     <main className="w-full">
       <V6Nav />
-      <Hero />
+      <Hero background={heroBg} />
       <Introducing />
       <Accelerators layout={accLayout} />
       <Capabilities />
@@ -45,7 +46,7 @@ export default function NewHomePage({ searchParams }: { searchParams: { acc?: st
       <HowWeWork />
       <Closing />
       <V6Footer />
-      <LayoutSwitcher active={accLayout} />
+      <LayoutSwitcher acc={accLayout} bg={heroBg} />
     </main>
   );
 }
