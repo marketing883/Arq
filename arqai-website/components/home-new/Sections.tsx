@@ -12,8 +12,10 @@ import {
   Timer,
   TrendingUp,
 } from "lucide-react";
-import { acceleratorsSection, capabilities, introducing, type AcceleratorEntry } from "./content";
-import { ACCELERATOR_ICONS } from "./icons";
+import { acceleratorsSection, capabilities, introducing } from "./content";
+import SplitPanels from "./accelerator-options/SplitPanels";
+import Spotlight from "./accelerator-options/Spotlight";
+import GlowGrid from "./accelerator-options/GlowGrid";
 
 export function Eyebrow({ children, dark = false }: { children: React.ReactNode; dark?: boolean }) {
   return (
@@ -101,89 +103,15 @@ export function Introducing() {
 }
 
 /* ------------------------------------------------------------------ */
-/* 03. AI Accelerators: icon + name, description pops up on hover      */
+/* 03. AI Accelerators: three layouts under review (see accelerator-options) */
 /* ------------------------------------------------------------------ */
 
-function AcceleratorTile({ item, kind }: { item: AcceleratorEntry; kind: "vertical" | "horizontal" }) {
-  const Icon = ACCELERATOR_ICONS[item.id];
-  const accent =
-    kind === "vertical"
-      ? "bg-[#d0f438] text-[#0b1020]"
-      : "bg-[#2a43b8] text-white";
-  return (
-    <li className="group relative">
-      <Link
-        href={item.href}
-        className="flex h-full flex-col items-center rounded-[18px] border border-gray-200/80 bg-white px-4 py-6 text-center transition-all duration-300 hover:-translate-y-0.5 hover:border-gray-300 hover:shadow-[0_24px_50px_-30px_rgba(11,16,32,0.4)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2a43b8]"
-        aria-describedby={`acc-desc-${item.id}`}
-      >
-        <span className={`flex h-12 w-12 items-center justify-center rounded-[14px] ${accent}`}>
-          <Icon className="h-6 w-6" strokeWidth={1.7} aria-hidden="true" />
-        </span>
-        <span className="mt-4 font-display text-[17px] font-semibold text-gray-900">{item.name}</span>
-        {/* Touch screens have no hover, so the description shows inline there */}
-        <span className="mt-1.5 text-[13.5px] leading-snug text-gray-500 [@media(hover:hover)]:hidden">
-          {item.description}
-        </span>
-      </Link>
-      {/* Hover / keyboard-focus pop-up on pointer devices */}
-      <div
-        id={`acc-desc-${item.id}`}
-        role="tooltip"
-        className="pointer-events-none absolute left-1/2 top-full z-30 mt-2 hidden w-[240px] -translate-x-1/2 translate-y-1 rounded-[14px] bg-[#0b1020] p-4 text-left opacity-0 shadow-[0_24px_50px_-20px_rgba(11,16,32,0.6)] transition-all duration-200 group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:translate-y-0 group-hover:opacity-100 [@media(hover:hover)]:block"
-      >
-        <span className="absolute -top-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 bg-[#0b1020]" aria-hidden="true" />
-        <span className="relative block text-[11px] font-bold uppercase tracking-[0.14em] text-[#d0f438]">
-          {item.name}
-        </span>
-        <span className="relative mt-1.5 block text-[14px] leading-snug text-white/85">{item.description}</span>
-      </div>
-    </li>
-  );
-}
+export type AcceleratorLayout = "1" | "2" | "3";
 
-function AcceleratorGroup({
-  title,
-  body,
-  items,
-  kind,
-}: {
-  title: string;
-  body: string;
-  items: AcceleratorEntry[];
-  kind: "vertical" | "horizontal";
-}) {
-  return (
-    <div>
-      <div className="flex items-start gap-3">
-        <span
-          className={`mt-1.5 inline-block rounded-full ${
-            kind === "vertical" ? "h-5 w-2 bg-[#d0f438]" : "h-2 w-5 bg-[#2a43b8]"
-          }`}
-          aria-hidden="true"
-        />
-        <div>
-          <h4 className="font-display text-[22px] font-semibold text-gray-900">{title}</h4>
-          <p className="mt-1 text-[15.5px] text-gray-600">{body}</p>
-        </div>
-      </div>
-      <ul
-        className={`mt-6 grid gap-4 grid-cols-2 sm:grid-cols-3 ${
-          kind === "vertical" ? "lg:grid-cols-4" : "lg:grid-cols-4 xl:grid-cols-7"
-        }`}
-      >
-        {items.map((item) => (
-          <AcceleratorTile key={item.id} item={item} kind={kind} />
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-export function Accelerators() {
+export function Accelerators({ layout = "1" }: { layout?: AcceleratorLayout }) {
   const s = acceleratorsSection;
   return (
-    <section className="bg-[#f5f6f8]">
+    <section id="ai-accelerators" className="scroll-mt-24 bg-[#f5f6f8]">
       <div className={SECTION}>
         <div className="grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:items-end lg:gap-16">
           <div>
@@ -203,14 +131,8 @@ export function Accelerators() {
         <h3 className="mt-16 font-display text-[clamp(22px,2.2vw,30px)] font-semibold text-gray-900">
           {s.approachesTitle}
         </h3>
-        <div className="mt-8 space-y-12">
-          <AcceleratorGroup title={s.vertical.title} body={s.vertical.body} items={s.vertical.items} kind="vertical" />
-          <AcceleratorGroup
-            title={s.horizontal.title}
-            body={s.horizontal.body}
-            items={s.horizontal.items}
-            kind="horizontal"
-          />
+        <div className="mt-8">
+          {layout === "2" ? <Spotlight /> : layout === "3" ? <GlowGrid /> : <SplitPanels />}
         </div>
 
         <p className="mt-12 max-w-3xl text-[16.5px] leading-relaxed text-gray-600">{s.closing}</p>

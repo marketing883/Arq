@@ -8,7 +8,7 @@ import { Accelerators, Capabilities, Introducing } from "@/components/home-new/S
 import Fabric from "@/components/home-new/Fabric";
 import WhyArqai from "@/components/home-new/WhyArqai";
 import { Closing, HowWeWork } from "@/components/home-new/HowWeWork";
-import HeroOptionSwitcher, { parseHeroOption } from "@/components/home-new/HeroOptionSwitcher";
+import LayoutSwitcher, { parseAcceleratorLayout } from "@/components/home-new/LayoutSwitcher";
 import "@/components/v6/v6.css";
 
 // Draft of the new homepage for review on the staging site only.
@@ -30,22 +30,22 @@ function isStagingHost() {
   return false;
 }
 
-export default function NewHomePage({ searchParams }: { searchParams: { hero?: string | string[] } }) {
+export default function NewHomePage({ searchParams }: { searchParams: { acc?: string | string[] } }) {
   if (!isStagingHost()) notFound();
-  const heroOption = parseHeroOption(searchParams.hero);
+  const accLayout = parseAcceleratorLayout(searchParams.acc);
   return (
     <main className="w-full">
       <V6Nav />
-      <Hero option={heroOption} />
+      <Hero />
       <Introducing />
-      <Accelerators />
+      <Accelerators layout={accLayout} />
       <Capabilities />
       <Fabric />
       <WhyArqai />
       <HowWeWork />
       <Closing />
       <V6Footer />
-      <HeroOptionSwitcher active={heroOption} />
+      <LayoutSwitcher active={accLayout} />
     </main>
   );
 }
