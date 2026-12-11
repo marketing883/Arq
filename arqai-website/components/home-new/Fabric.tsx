@@ -1,4 +1,5 @@
 import { fabric } from "./content";
+import "./fabric.css";
 import { Eyebrow, H2, SECTION, TextCta } from "./Sections";
 
 // The four layers sit on a ring around the ArqAI core and are read clockwise:
@@ -54,19 +55,36 @@ function FabricDiagram() {
         <circle cx={C} cy={C} r={R + 62} fill="none" stroke="rgba(255,255,255,0.05)" />
         <circle cx={C} cy={C} r={R} fill="none" stroke="rgba(255,255,255,0.08)" strokeDasharray="2 6" />
 
-        {/* Clockwise flow between the layers */}
-        {[0, 1, 2, 3].map((i) => (
-          <path
-            key={i}
-            d={arc(POSITIONS[i].angle, POSITIONS[(i + 1) % 4].angle === -90 ? 270 : POSITIONS[(i + 1) % 4].angle)}
-            fill="none"
-            stroke="#d0f438"
-            strokeOpacity={i === 3 ? 0.55 : 0.85}
-            strokeWidth={2}
-            strokeDasharray={i === 3 ? "6 6" : undefined}
-            markerEnd="url(#fab-arrow)"
-          />
-        ))}
+        {/* Clockwise flow between the layers, with a light that runs along
+            each arrow in turn: 01 -> 02 -> 03 -> 04 -> back to 01 */}
+        {[0, 1, 2, 3].map((i) => {
+          const d = arc(POSITIONS[i].angle, POSITIONS[(i + 1) % 4].angle === -90 ? 270 : POSITIONS[(i + 1) % 4].angle);
+          return (
+            <g key={i}>
+              <path
+                d={d}
+                fill="none"
+                stroke="#d0f438"
+                strokeOpacity={i === 3 ? 0.55 : 0.85}
+                strokeWidth={2}
+                strokeDasharray={i === 3 ? "6 6" : undefined}
+                markerEnd="url(#fab-arrow)"
+                className="fab-arrow"
+                style={{ animationDelay: `${i * 1}s` }}
+              />
+              <path
+                d={d}
+                pathLength={100}
+                fill="none"
+                stroke="#f4ffb0"
+                strokeWidth={4}
+                strokeLinecap="round"
+                className="fab-comet"
+                style={{ animationDelay: `${i * 1}s` }}
+              />
+            </g>
+          );
+        })}
 
         {/* Spokes from the core */}
         {POSITIONS.map((p) => {
@@ -143,7 +161,6 @@ export default function Fabric() {
             <Eyebrow dark>{fabric.eyebrow}</Eyebrow>
             <h2 className={`${H2} mt-4 text-white`}>{fabric.heading}</h2>
             <p className="mt-6 text-[17px] leading-relaxed text-white/70">{fabric.intro}</p>
-            <p className="mt-6 text-[13px] font-bold uppercase tracking-[0.14em] text-white">{fabric.layersLead}</p>
             <p className="mt-6 text-[17px] leading-relaxed text-white/70">{fabric.result}</p>
             <div className="mt-8">
               <TextCta href={fabric.cta.href} label={fabric.cta.label} dark />

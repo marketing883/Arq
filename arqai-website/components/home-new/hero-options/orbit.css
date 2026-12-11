@@ -10,7 +10,6 @@
   0% { transform: translate(-50%, -50%) scale(1); opacity: 0.55; }
   100% { transform: translate(-50%, -50%) scale(1.75); opacity: 0; }
 }
-@keyframes orbit-dash { to { stroke-dashoffset: -22; } }
 @keyframes orbit-breathe {
   0%, 100% { opacity: 0.75; transform: scale(0.97); }
   50% { opacity: 1; transform: scale(1.03); }
@@ -25,13 +24,11 @@
 .orbit-live .orbit-float { animation: orbit-float 5.5s ease-in-out infinite; }
 .orbit-live .orbit-pulse { animation: orbit-pulse 3.2s ease-out infinite; }
 .orbit-live .orbit-breathe { animation: orbit-breathe 7s ease-in-out infinite; }
-.orbit-live .orbit-dash { animation: orbit-dash 6s linear infinite; }
 
 @media (prefers-reduced-motion: reduce) {
   .orbit-live .orbit-rotate,
   .orbit-live .orbit-float,
   .orbit-live .orbit-pulse,
-  .orbit-live .orbit-breathe,
-  .orbit-live .orbit-dash { animation: none; }
+  .orbit-live .orbit-breathe { animation: none; }
   .orbit-live .orbit-pulse { display: none; }
 }

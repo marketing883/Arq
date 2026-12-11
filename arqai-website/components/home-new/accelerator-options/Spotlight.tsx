@@ -51,8 +51,8 @@ export default function Spotlight() {
           aria-pressed={on}
           className={`flex w-full items-center gap-3 rounded-[14px] border px-3.5 py-3 text-left transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2a43b8] ${
             on
-              ? "border-[#0b1020] bg-[#0b1020] text-white shadow-[0_18px_36px_-20px_rgba(11,16,32,0.8)]"
-              : "border-gray-200 bg-white text-gray-900 hover:border-gray-300"
+              ? "border-[#2a43b8] bg-[#2a43b8] text-white shadow-[0_18px_36px_-18px_rgba(42,67,184,0.8)]"
+              : "border-gray-200 bg-white text-gray-900 hover:border-[#2a43b8]/40"
           }`}
         >
           <span
@@ -102,7 +102,7 @@ export default function Spotlight() {
         <Link
           href={item.href}
           aria-label={item.name}
-          className="group relative flex min-h-[340px] flex-col justify-end overflow-hidden rounded-[28px] bg-[#0b1020] p-7 text-white shadow-[0_40px_90px_-45px_rgba(11,16,32,0.9)] md:min-h-[500px] md:p-9"
+          className="group relative flex min-h-[340px] flex-col justify-end overflow-hidden rounded-[28px] bg-[#1d2f8f] p-7 text-white shadow-[0_40px_90px_-45px_rgba(29,47,143,0.9)] md:min-h-[500px] md:p-9"
         >
           {art ? (
             // eslint-disable-next-line @next/next/no-img-element
@@ -115,12 +115,12 @@ export default function Spotlight() {
           ) : (
             <div
               key={item.id}
-              className="absolute inset-0 animate-fade-in bg-[radial-gradient(80%_70%_at_75%_20%,#3a4fb8,#121a44_55%,#0b1020)]"
+              className="absolute inset-0 animate-fade-in bg-[radial-gradient(85%_75%_at_75%_20%,#5b76ef,#2a43b8_50%,#172677)]"
             >
               <Icon className="absolute -right-10 -top-6 h-[75%] w-[75%] text-white/[0.06]" strokeWidth={1} aria-hidden="true" />
             </div>
           )}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0b1020] via-[#0b1020]/60 to-transparent" aria-hidden="true" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#111c5c] via-[#111c5c]/55 to-transparent" aria-hidden="true" />
 
           <div key={`t-${item.id}`} className="relative animate-fade-in">
             <span

@@ -1,0 +1,26 @@
+/* Operating Fabric diagram: a light runs along each arrow in turn
+   (01 -> 02 -> 03 -> 04), and each arrow brightens as the light passes.
+   One full loop takes 4s. Reduced-motion users see the arrows still. */
+
+@keyframes fab-comet {
+  0% { stroke-dashoffset: 16; opacity: 1; }
+  25% { stroke-dashoffset: -100; opacity: 1; }
+  25.1%, 100% { stroke-dashoffset: -100; opacity: 0; }
+}
+@keyframes fab-arrow-glow {
+  0%, 30%, 100% { filter: none; }
+  12% { filter: drop-shadow(0 0 4px rgba(208, 244, 56, 0.9)); }
+}
+
+.fab-comet {
+  stroke-dasharray: 16 184;
+  stroke-dashoffset: 16;
+  filter: drop-shadow(0 0 3px rgba(208, 244, 56, 0.9));
+  animation: fab-comet 4s linear infinite;
+}
+.fab-arrow { animation: fab-arrow-glow 4s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fab-comet { display: none; }
+  .fab-arrow { animation: none; }
+}

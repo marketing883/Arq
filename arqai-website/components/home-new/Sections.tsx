@@ -59,13 +59,33 @@ export const H2 = "font-display text-[clamp(30px,3.6vw,50px)] font-semibold lead
 
 const OUTCOME_ICONS = [Zap, Lightbulb, TrendingUp, Network, Scale];
 
+// "ArqAI" in brand blue and "meaningful business transformation" on a lemon
+// yellow highlight. The words come from the lead itself, so the copy stays
+// exactly as written.
+function ColouredLead() {
+  const { lead, leadBrand, leadHighlight } = introducing;
+  const b = lead.indexOf(leadBrand);
+  const h = lead.indexOf(leadHighlight);
+  if (b !== 0 || h < 0) return <>{lead}</>;
+  return (
+    <>
+      <span className="font-semibold text-[#2a43b8]">{leadBrand}</span>
+      {lead.slice(leadBrand.length, h)}
+      <mark className="rounded-[6px] bg-[#e6f88a] px-1.5 py-0.5 text-gray-900 [box-decoration-break:clone]">
+        {leadHighlight}
+      </mark>
+      {lead.slice(h + leadHighlight.length)}
+    </>
+  );
+}
+
 export function Introducing() {
   return (
     <section id="introducing-arqai" className="scroll-mt-24 border-t border-gray-100 bg-white">
       <div className={SECTION}>
         <h2 className={`${H2} text-gray-900`}>{introducing.heading}</h2>
         <p className="mt-6 font-display text-[clamp(20px,1.9vw,26px)] font-medium leading-snug text-gray-800">
-          {introducing.lead}
+          <ColouredLead />
         </p>
         <div className="mt-6 grid gap-6 text-[17px] leading-relaxed text-gray-600 md:grid-cols-2 md:gap-12">
           {introducing.paragraphs.map((p) => (
@@ -84,10 +104,10 @@ export function Introducing() {
                 key={o.title}
                 className="group rounded-[18px] border border-gray-100 bg-gray-50/70 p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-gray-200 hover:bg-white hover:shadow-[0_24px_50px_-30px_rgba(11,16,32,0.35)]"
               >
-                <span className="flex h-11 w-11 items-center justify-center rounded-[12px] bg-[#0b1020] text-[#d0f438]">
+                <span className="flex h-11 w-11 items-center justify-center rounded-[12px] bg-[#0b1020] text-[#d0f438] transition-colors duration-300 group-hover:bg-[#2a43b8] group-hover:text-white">
                   <Icon className="h-5 w-5" strokeWidth={1.8} aria-hidden="true" />
                 </span>
-                <p className="mt-5 font-display text-[18px] font-semibold leading-snug text-gray-900">{o.title}</p>
+                <p className="mt-5 font-display text-[18px] font-semibold leading-snug text-gray-900 transition-colors duration-300 group-hover:text-[#2a43b8]">{o.title}</p>
                 <p className="mt-2 text-[15px] leading-relaxed text-gray-600">{o.body}</p>
               </li>
             );
@@ -157,12 +177,11 @@ export function Capabilities() {
   return (
     <section className="bg-white">
       <div className={SECTION}>
-        <div className="grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:items-end lg:gap-16">
-          <div>
-            <Eyebrow>{capabilities.eyebrow}</Eyebrow>
-            <h2 className={`${H2} mt-4 text-gray-900`}>{capabilities.heading}</h2>
-          </div>
-          <div className="space-y-4 text-[16.5px] leading-relaxed text-gray-600">
+        <Eyebrow>{capabilities.eyebrow}</Eyebrow>
+        {/* Heading and paragraph start on the same line (review call, Dec 11) */}
+        <div className="mt-4 grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:items-start lg:gap-16">
+          <h2 className={`${H2} text-gray-900`}>{capabilities.heading}</h2>
+          <div className="space-y-4 text-[16.5px] leading-relaxed text-gray-600 lg:pt-2">
             {capabilities.paragraphs.map((p) => (
               <p key={p}>{p}</p>
             ))}
@@ -175,12 +194,12 @@ export function Capabilities() {
             return (
               <li key={c.title} className="group relative bg-white p-7 transition-colors duration-300 hover:bg-[#fbfcf4]">
                 <div className="flex items-center justify-between">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-[12px] border border-gray-200 text-gray-900 transition-colors duration-300 group-hover:border-[#0b1020] group-hover:bg-[#0b1020] group-hover:text-[#d0f438]">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-[12px] border border-gray-200 text-gray-900 transition-colors duration-300 group-hover:border-[#2a43b8] group-hover:bg-[#2a43b8] group-hover:text-white">
                     <Icon className="h-5 w-5" strokeWidth={1.7} aria-hidden="true" />
                   </span>
                   <span className="font-display text-[13px] font-semibold text-gray-300">0{i + 1}</span>
                 </div>
-                <h3 className="mt-6 font-display text-[19px] font-semibold leading-snug text-gray-900">{c.title}</h3>
+                <h3 className="mt-6 font-display text-[19px] font-semibold leading-snug text-gray-900 transition-colors duration-300 group-hover:text-[#2a43b8]">{c.title}</h3>
                 <p className="mt-2.5 text-[15px] leading-relaxed text-gray-600">{c.body}</p>
               </li>
             );

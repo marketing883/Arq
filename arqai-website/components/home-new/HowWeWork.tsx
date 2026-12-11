@@ -25,7 +25,7 @@ export function HowWeWork() {
               <li key={step.no} className="flex flex-col items-center lg:flex-1 lg:flex-row">
                 <div
                   className={`relative h-full w-full rounded-[20px] border p-7 ${
-                    last ? "border-[#0b1020] bg-[#0b1020] text-white" : "border-gray-200 bg-white"
+                    last ? "border-[#2a43b8] bg-[#2a43b8] text-white shadow-[0_30px_60px_-30px_rgba(42,67,184,0.8)]" : "border-gray-200 bg-white"
                   }`}
                 >
                   <div className="flex items-center justify-between">
@@ -36,14 +36,14 @@ export function HowWeWork() {
                     >
                       <Icon className="h-5 w-5" strokeWidth={1.8} aria-hidden="true" />
                     </span>
-                    <span className={`font-display text-[30px] font-semibold ${last ? "text-white/20" : "text-gray-200"}`}>
+                    <span className={`font-display text-[30px] font-semibold ${last ? "text-white/30" : "text-gray-200"}`}>
                       {step.no}
                     </span>
                   </div>
                   <h3 className={`mt-6 font-display text-[21px] font-semibold ${last ? "text-white" : "text-gray-900"}`}>
                     {step.title}
                   </h3>
-                  <p className={`mt-2.5 text-[15px] leading-relaxed ${last ? "text-white/70" : "text-gray-600"}`}>
+                  <p className={`mt-2.5 text-[15px] leading-relaxed ${last ? "text-white/80" : "text-gray-600"}`}>
                     {step.body}
                   </p>
                 </div>
@@ -69,8 +69,10 @@ export function HowWeWork() {
               aria-hidden="true"
             />
             <div className="relative">
-              <h3 className="font-display text-[clamp(26px,2.8vw,40px)] font-semibold leading-[1.08] tracking-tight text-white">
-                {assessment.heading}
+              <h3 className="font-display text-[clamp(24px,2.8vw,40px)] font-semibold leading-[1.08] tracking-tight text-white">
+                {assessment.heading}{" "}
+                <br />
+                <span className="whitespace-nowrap">{assessment.headingEnd}</span>
               </h3>
               <p className="mt-4 font-display text-[clamp(18px,1.6vw,22px)] font-medium leading-snug text-[#d0f438]">
                 {assessment.subheading}

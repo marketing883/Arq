@@ -3,7 +3,10 @@
 // document. Layout direction comes from the Nov 26 review call.
 
 export const hero = {
-  heading: "Enterprise AI with governance built in. Trusted by regulated industries, ready for every business.",
+  // The first sentence is the title; the second shows at half its size
+  // (review call, Dec 11).
+  heading: "Enterprise AI with governance built in.",
+  subheading: "Trusted by regulated industries, ready for every business.",
   paragraphs: [
     "AI is reshaping how enterprises operate, compete, and create value. ArqAI helps organizations turn this shift into enterprise-wide transformation, with intelligent solutions that move beyond experimentation and create lasting business impact.",
     "We combine enterprise AI, agentic automation, and deep engineering expertise to help organizations transform operations, rethink processes, accelerate innovation, and unlock new opportunities for growth.",
@@ -16,6 +19,9 @@ export const hero = {
 export const introducing = {
   heading: "From AI Possibilities to Enterprise Transformation.",
   lead: "ArqAI helps enterprises turn AI ambition into meaningful business transformation.",
+  // Words picked out in colour in the lead (review call, Dec 11)
+  leadBrand: "ArqAI",
+  leadHighlight: "meaningful business transformation",
   paragraphs: [
     "Unlike horizontal AI platforms that leave organizations to figure out implementation independently, ArqAI brings together enterprise AI expertise, purpose-built accelerators, and hands-on delivery.",
     "We work alongside your teams to take AI from business challenges to production-ready solutions, integrated into the systems and processes you already depend on.",
@@ -26,7 +32,7 @@ export const introducing = {
     { title: "Make better decisions", body: "Turn fragmented data into timely, actionable intelligence." },
     { title: "Accelerate innovation", body: "Use AI to rethink existing processes, develop new capabilities, and respond to emerging opportunities." },
     { title: "Unlock enterprise-wide value", body: "Connect AI across business functions while maintaining control, security, and governance." },
-    { title: "Use Governance that accelerates transformation", body: "Built-in controls, security, and accountability help reduce review cycles, simplify approvals, and give enterprises the confidence to scale AI across business functions." },
+    { title: "Governance that accelerates transformation", body: "Built-in controls, security, and accountability help reduce review cycles, simplify approvals, and give enterprises the confidence to scale AI across business functions." },
   ],
   cta: { label: "Discover What ArqAI Can Do", href: "/use-cases" },
 };
@@ -102,7 +108,6 @@ export const fabric = {
   heading: "The Foundation That Makes Enterprise Transformation Possible.",
   intro:
     "The ArqAI Operating Fabric is our defining differentiator: a unified foundation that connects AI intelligence with enterprise data, applications, workflows, and governance. It brings together the essential components required to build, deploy, manage, and scale AI across complex business environments.",
-  layersLead: "It connects four essential layers:",
   layers: [
     { no: "01", title: "Workflow Intelligence", body: "Understand how work moves across the enterprise: its decisions, handoffs, data, exceptions, and performance measures." },
     { no: "02", title: "Governance Plane", body: "Build permissions, policies, approval paths, human review, and audit trails into the way AI operates." },
@@ -143,7 +148,9 @@ export const howWeWork = {
     { no: "04", title: "Run and Evolve", body: "Monitor performance, improve the solution, and expand its capabilities as your business grows." },
   ],
   assessment: {
-    heading: "Start With the ArqAI Blind-Spot Assessment.",
+    // "Blind-Spot Assessment." sits on its own line and never splits.
+    heading: "Start With the ArqAI",
+    headingEnd: "Blind-Spot Assessment.",
     subheading: "Identify where AI can transform your business, and what is holding it back.",
     paragraphs: [
       "Before investing in another AI initiative, understand where your enterprise is missing opportunities.",

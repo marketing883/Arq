@@ -3,22 +3,23 @@ import { acceleratorsSection, type AcceleratorEntry } from "../content";
 import { ACCELERATOR_ICONS } from "../icons";
 import "./orbit.css";
 
-// "Orbit": ArqAI at the core, the vertical accelerators on the inner ring and
-// the horizontal accelerators on the outer (oval) ring. Names stay put (only
-// gentle motion, see orbit.css), so the whole library reads at a glance.
+// "Orbit": ArqAI at the core, the vertical accelerators on the inner circle
+// and the horizontal accelerators on the outer circle (two concentric
+// circles). Names stay put (only gentle motion, see orbit.css), so the whole
+// library reads at a glance.
 //
-// Geometry is in units of the stage width (the stage is 100 wide, 115 tall),
-// chosen so that all 13 chips keep a clear gap from each other, the core and
-// the edges at every width from a small tablet up. Phones, where 13 chips
-// cannot share a ring at a readable size, get the compact layout below.
+// Geometry is in units of the square stage, chosen so that all 13 chips keep
+// a clear gap from each other, the core and the edges at every width from a
+// small tablet up. Phones, where 13 chips cannot share a ring at a readable
+// size, get the compact layout below.
 const W = 100;
-const H = 115;
+const H = 100;
 const CX = 50;
-const CY = H / 2;
-const INNER_R = 22;
-const OUTER_RX = 44;
-const OUTER_RY = 50;
-const CORE_D = 21; // core diameter
+const CY = 50;
+const INNER_R = 21;
+const OUTER_R = 45;
+const CORE_D = 19; // core diameter
+const CHIP_TEXT = "text-[clamp(8.5px,2cqw,12.5px)]";
 
 const pct = {
   left: (x: number) => `${(x / W) * 100}%`,
@@ -75,24 +76,19 @@ export default function OrbitVisual() {
       {/* Tablet and desktop: the orbit. Sizes follow the stage's own width
           (container query units), so it keeps its proportions at any screen
           size, zoom level or display scaling. */}
-      <div className="orbit-live relative hidden aspect-[100/115] w-full [container-type:inline-size] sm:block">
+      <div className="orbit-live relative hidden aspect-square w-full [container-type:inline-size] sm:block">
         <div
           className="orbit-breathe pointer-events-none absolute inset-[6%] rounded-full bg-[radial-gradient(circle_at_50%_50%,rgba(208,244,56,0.30),rgba(208,244,56,0.06)_45%,transparent_70%)] blur-2xl"
           aria-hidden="true"
         />
         <svg viewBox={`0 0 ${W} ${H}`} className="absolute inset-0 h-full w-full overflow-visible" aria-hidden="true">
-          {/* Outer oval: dashes flow slowly clockwise */}
-          <ellipse
-            cx={CX}
-            cy={CY}
-            rx={OUTER_RX}
-            ry={OUTER_RY}
-            className="orbit-dash"
-            fill="none"
-            stroke="rgba(42,67,184,0.25)"
-            strokeWidth="0.35"
-            strokeDasharray="0.8 1.4"
-          />
+          {/* Outer circle turns slowly clockwise, with a lime light travelling on it */}
+          <circle cx={CX} cy={CY} r={OUTER_R} className="orbit-rotate" style={{ ["--orbit-speed" as string]: "90s" }} fill="none" stroke="rgba(42,67,184,0.25)" strokeWidth="0.35" strokeDasharray="0.8 1.4" />
+          <g className="orbit-rotate" style={{ ["--orbit-speed" as string]: "22s" }}>
+            <circle cx={CX} cy={CY} r={OUTER_R} fill="none" stroke="none" />
+            <circle cx={CX} cy={CY - OUTER_R} r="1.1" fill="#d0f438" />
+            <circle cx={CX} cy={CY - OUTER_R} r="2.6" fill="rgba(208,244,56,0.25)" />
+          </g>
           {/* Inner ring turns the other way, with a blue light */}
           <circle cx={CX} cy={CY} r={INNER_R} fill="rgba(255,255,255,0.55)" />
           <circle cx={CX} cy={CY} r={INNER_R} className="orbit-rotate orbit-reverse" style={{ ["--orbit-speed" as string]: "70s" }} fill="none" stroke="rgba(155,191,46,0.55)" strokeWidth="0.4" strokeDasharray="0.8 1.2" />
@@ -105,9 +101,9 @@ export default function OrbitVisual() {
         </svg>
 
         {/* Core, with a soft pulse radiating from it */}
-        <span className="orbit-pulse pointer-events-none absolute aspect-square w-[21%] rounded-full border-2 border-[#d0f438]/70" style={{ left: pct.left(CX), top: pct.top(CY) }} aria-hidden="true" />
-        <span className="orbit-pulse pointer-events-none absolute aspect-square w-[21%] rounded-full border-2 border-[#d0f438]/70 [animation-delay:-1.6s]" style={{ left: pct.left(CX), top: pct.top(CY) }} aria-hidden="true" />
-        <div className="absolute w-[21%]" style={{ left: pct.left(CX), top: pct.top(CY), translate: "-50% -50%" }}>
+        <span className="orbit-pulse pointer-events-none absolute aspect-square w-[19%] rounded-full border-2 border-[#d0f438]/70" style={{ left: pct.left(CX), top: pct.top(CY) }} aria-hidden="true" />
+        <span className="orbit-pulse pointer-events-none absolute aspect-square w-[19%] rounded-full border-2 border-[#d0f438]/70 [animation-delay:-1.6s]" style={{ left: pct.left(CX), top: pct.top(CY) }} aria-hidden="true" />
+        <div className="absolute w-[19%]" style={{ left: pct.left(CX), top: pct.top(CY), translate: "-50% -50%" }}>
           <Core />
         </div>
 
@@ -117,7 +113,7 @@ export default function OrbitVisual() {
           return (
             <span
               key={item.id}
-              className="absolute text-[clamp(8.5px,2.1cqw,13px)]"
+              className={`absolute ${CHIP_TEXT}`}
               style={{
                 left: pct.left(CX + INNER_R * Math.cos(a)),
                 top: pct.top(CY + INNER_R * Math.sin(a)),
@@ -129,7 +125,7 @@ export default function OrbitVisual() {
           );
         })}
 
-        {/* Outer oval: horizontal accelerators. Each chip grows inward from
+        {/* Outer circle: horizontal accelerators. Each chip grows inward from
             the ring, so none can leave the picture. */}
         {horizontal.items.map((item, i) => {
           const a = (outerAngles[i] * Math.PI) / 180;
@@ -137,10 +133,10 @@ export default function OrbitVisual() {
           return (
             <span
               key={item.id}
-              className="absolute text-[clamp(8.5px,2.1cqw,13px)]"
+              className={`absolute ${CHIP_TEXT}`}
               style={{
-                left: pct.left(CX + OUTER_RX * cos),
-                top: pct.top(CY + OUTER_RY * Math.sin(a)),
+                left: pct.left(CX + OUTER_R * cos),
+                top: pct.top(CY + OUTER_R * Math.sin(a)),
                 translate: `${(-(50 + 50 * cos)).toFixed(1)}% -50%`,
               }}
             >
