@@ -10,6 +10,8 @@ import {
   Tags,
   TrendingUp,
   Truck,
+  Wrench,
+  Scale,
   type LucideIcon,
 } from "lucide-react";
 
@@ -20,6 +22,8 @@ export const ACCELERATOR_ICONS: Record<string, LucideIcon> = {
   arqbanker: Landmark,
   arqforecast: TrendingUp,
   arqlaborforecast: CalendarClock,
+  arqfieldserviceforecast: Wrench,
+  arqgovernance: Scale,
   arqsupport: Headset,
   arqdataq: DatabaseZap,
   arqvantage: Tags,

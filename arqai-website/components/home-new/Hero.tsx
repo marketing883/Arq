@@ -12,12 +12,11 @@ export default function Hero() {
       />
       <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 pb-16 pt-28 md:px-8 md:pt-32 lg:grid-cols-[1fr_1.02fr] lg:gap-14 lg:pb-24">
         <div>
-          <h1 className="font-display text-[clamp(34px,4.4vw,60px)] font-semibold leading-[1.04] tracking-tight text-gray-900">
+          <h1 className="font-display text-[clamp(32px,3.6vw,52px)] font-semibold leading-[1.06] tracking-tight text-gray-900">
             {hero.heading}
           </h1>
           <p className="mt-6 text-[18px] leading-relaxed text-gray-700">{hero.paragraphs[0]}</p>
           <p className="mt-4 text-[16px] leading-relaxed text-gray-600">{hero.paragraphs[1]}</p>
-          <p className="mt-4 text-[16px] leading-relaxed text-gray-600">{hero.paragraphs[2]}</p>
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <Link

@@ -134,7 +134,7 @@ export default function Spotlight() {
               <span className="flex h-14 w-14 items-center justify-center rounded-[16px] bg-white/10 text-[#d0f438] ring-1 ring-white/20 backdrop-blur">
                 <Icon className="h-7 w-7" strokeWidth={1.7} aria-hidden="true" />
               </span>
-              <span className="font-display text-[clamp(30px,3.2vw,44px)] font-semibold leading-none">{item.name}</span>
+              <span className="min-w-0 break-words font-display text-[clamp(24px,2.6vw,38px)] font-semibold leading-tight">{item.name}</span>
             </span>
             <span className="mt-4 flex items-end justify-between gap-6">
               <span className="max-w-md text-[18px] leading-snug text-white/80">{item.description}</span>

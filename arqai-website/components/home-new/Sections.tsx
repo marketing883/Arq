@@ -9,8 +9,11 @@ import {
   Workflow,
   Zap,
   Lightbulb,
-  Timer,
   TrendingUp,
+  Network,
+  TestTube,
+  UserCheck,
+  Scale,
 } from "lucide-react";
 import { acceleratorsSection, capabilities, introducing } from "./content";
 import Spotlight from "./accelerator-options/Spotlight";
@@ -51,17 +54,16 @@ export const SECTION = "mx-auto max-w-7xl px-4 py-20 md:px-8 md:py-28";
 export const H2 = "font-display text-[clamp(30px,3.6vw,50px)] font-semibold leading-[1.06] tracking-tight";
 
 /* ------------------------------------------------------------------ */
-/* 02. Introducing ArqAI: copy runs the full width, outcomes as cards  */
+/* 02. Introducing ArqAI: copy runs the full width, outcomes as cards */
 /* ------------------------------------------------------------------ */
 
-const OUTCOME_ICONS = [Zap, Lightbulb, Timer, TrendingUp];
+const OUTCOME_ICONS = [Zap, Lightbulb, TrendingUp, Network, Scale];
 
 export function Introducing() {
   return (
     <section id="introducing-arqai" className="scroll-mt-24 border-t border-gray-100 bg-white">
       <div className={SECTION}>
-        <Eyebrow>{introducing.eyebrow}</Eyebrow>
-        <h2 className={`${H2} mt-4 text-gray-900`}>{introducing.heading}</h2>
+        <h2 className={`${H2} text-gray-900`}>{introducing.heading}</h2>
         <p className="mt-6 font-display text-[clamp(20px,1.9vw,26px)] font-medium leading-snug text-gray-800">
           {introducing.lead}
         </p>
@@ -74,7 +76,7 @@ export function Introducing() {
         <h3 className="mt-14 text-[13px] font-bold uppercase tracking-[0.14em] text-gray-900">
           {introducing.listTitle}
         </h3>
-        <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {introducing.outcomes.map((o, i) => {
             const Icon = OUTCOME_ICONS[i];
             return (
@@ -85,7 +87,7 @@ export function Introducing() {
                 <span className="flex h-11 w-11 items-center justify-center rounded-[12px] bg-[#0b1020] text-[#d0f438]">
                   <Icon className="h-5 w-5" strokeWidth={1.8} aria-hidden="true" />
                 </span>
-                <p className="mt-5 font-display text-[19px] font-semibold text-gray-900">{o.title}</p>
+                <p className="mt-5 font-display text-[18px] font-semibold leading-snug text-gray-900">{o.title}</p>
                 <p className="mt-2 text-[15px] leading-relaxed text-gray-600">{o.body}</p>
               </li>
             );
@@ -131,7 +133,12 @@ export function Accelerators() {
           <Spotlight />
         </div>
 
-        <p className="mt-12 max-w-3xl text-[16.5px] leading-relaxed text-gray-600">{s.closing}</p>
+        <div className="mt-12 grid gap-6 lg:grid-cols-[1.2fr_1fr] lg:items-start lg:gap-12">
+          <p className="rounded-[18px] border-l-4 border-[#d0f438] bg-white p-6 text-[16.5px] leading-relaxed text-gray-700 shadow-[0_18px_40px_-30px_rgba(11,16,32,0.35)]">
+            <strong className="font-semibold text-gray-900">{s.deployment.title}</strong> {s.deployment.body}
+          </p>
+          <p className="text-[16.5px] leading-relaxed text-gray-600 lg:pt-6">{s.closing}</p>
+        </div>
         <div className="mt-6">
           <TextCta href={s.cta.href} label={s.cta.label} />
         </div>
@@ -141,10 +148,10 @@ export function Accelerators() {
 }
 
 /* ------------------------------------------------------------------ */
-/* 04. Capabilities: six cards, all visible at once                    */
+/* 04. Capabilities: eight cards, all visible at once */
 /* ------------------------------------------------------------------ */
 
-const CAPABILITY_ICONS = [Compass, Bot, Plug, ShieldCheck, Workflow, Gauge];
+const CAPABILITY_ICONS = [Compass, Bot, Plug, TestTube, UserCheck, ShieldCheck, Workflow, Gauge];
 
 export function Capabilities() {
   return (
@@ -162,18 +169,18 @@ export function Capabilities() {
           </div>
         </div>
 
-        <ul className="mt-14 grid gap-px overflow-hidden rounded-[22px] border border-gray-200 bg-gray-200 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-14 grid gap-px overflow-hidden rounded-[22px] border border-gray-200 bg-gray-200 sm:grid-cols-2 lg:grid-cols-4">
           {capabilities.items.map((c, i) => {
             const Icon = CAPABILITY_ICONS[i];
             return (
-              <li key={c.title} className="group relative bg-white p-7 transition-colors duration-300 hover:bg-[#fbfcf4] md:p-8">
+              <li key={c.title} className="group relative bg-white p-7 transition-colors duration-300 hover:bg-[#fbfcf4]">
                 <div className="flex items-center justify-between">
                   <span className="flex h-11 w-11 items-center justify-center rounded-[12px] border border-gray-200 text-gray-900 transition-colors duration-300 group-hover:border-[#0b1020] group-hover:bg-[#0b1020] group-hover:text-[#d0f438]">
                     <Icon className="h-5 w-5" strokeWidth={1.7} aria-hidden="true" />
                   </span>
                   <span className="font-display text-[13px] font-semibold text-gray-300">0{i + 1}</span>
                 </div>
-                <h3 className="mt-6 font-display text-[20px] font-semibold text-gray-900">{c.title}</h3>
+                <h3 className="mt-6 font-display text-[19px] font-semibold leading-snug text-gray-900">{c.title}</h3>
                 <p className="mt-2.5 text-[15px] leading-relaxed text-gray-600">{c.body}</p>
               </li>
             );

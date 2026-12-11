@@ -1,12 +1,12 @@
 import Link from "next/link";
-import { ArrowDown, ArrowRight, ArrowUpRight, Hammer, Rocket, RefreshCw, Target } from "lucide-react";
+import { ArrowDown, ArrowRight, Check, Hammer, Rocket, RefreshCw, Target } from "lucide-react";
 import { closing, howWeWork } from "./content";
 import { Eyebrow, H2, SECTION, TextCta } from "./Sections";
 
 const STEP_ICONS = [Target, Hammer, Rocket, RefreshCw];
 
 export function HowWeWork() {
-  const { impact } = howWeWork;
+  const { assessment } = howWeWork;
   return (
     <section className="bg-[#f5f6f8]">
       <div className={SECTION}>
@@ -61,39 +61,51 @@ export function HowWeWork() {
           })}
         </ol>
 
-        {/* Proven impact: the resources sub-section */}
+        {/* Blind-Spot Assessment */}
         <div className="mt-20 overflow-hidden rounded-[24px] bg-[#0b1020] text-white">
-          <div className="relative grid gap-10 p-8 md:p-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+          <div className="relative grid gap-10 p-8 md:p-12 lg:grid-cols-[1fr_1fr] lg:gap-14">
             <div
               className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_70%_at_100%_0%,rgba(208,244,56,0.12),transparent_70%)]"
               aria-hidden="true"
             />
             <div className="relative">
-              <Eyebrow dark>{impact.eyebrow}</Eyebrow>
-              <h3 className="mt-4 font-display text-[clamp(26px,2.8vw,40px)] font-semibold leading-[1.08] tracking-tight text-white">
-                {impact.heading}
+              <h3 className="font-display text-[clamp(26px,2.8vw,40px)] font-semibold leading-[1.08] tracking-tight text-white">
+                {assessment.heading}
               </h3>
-              <div className="mt-8">
-                <TextCta href={impact.cta.href} label={impact.cta.label} dark />
+              <p className="mt-4 font-display text-[clamp(18px,1.6vw,22px)] font-medium leading-snug text-[#d0f438]">
+                {assessment.subheading}
+              </p>
+              {assessment.paragraphs.map((p) => (
+                <p key={p} className="mt-4 text-[16px] leading-relaxed text-white/70">
+                  {p}
+                </p>
+              ))}
+              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+                <Link
+                  href={assessment.primaryCta.href}
+                  className="inline-block rounded-[12px] bg-[#d0f438] px-7 py-3.5 text-[15.5px] font-semibold text-gray-900 shadow-[0_18px_40px_-18px_rgba(208,244,56,0.6)] transition-all duration-300 hover:-translate-y-0.5 hover:brightness-105"
+                >
+                  {assessment.primaryCta.label}
+                </Link>
+                <TextCta href={assessment.secondaryCta.href} label={assessment.secondaryCta.label} dark />
               </div>
             </div>
-            <Link
-              href={impact.caseHref}
-              className="group relative block rounded-[18px] border border-white/10 bg-white/[0.04] p-7 transition-colors hover:border-white/20 hover:bg-white/[0.06]"
-            >
-              <span className="flex items-start justify-between gap-4">
-                <span className="font-display text-[22px] font-semibold leading-snug text-white">{impact.caseTitle}</span>
-                <ArrowUpRight
-                  className="mt-1 h-5 w-5 shrink-0 text-[#d0f438] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                  aria-hidden="true"
-                />
-              </span>
-              {impact.paragraphs.map((p) => (
-                <span key={p} className="mt-4 block text-[15.5px] leading-relaxed text-white/70">
-                  {p}
-                </span>
-              ))}
-            </Link>
+            <div className="relative rounded-[18px] border border-white/10 bg-white/[0.04] p-7">
+              <p className="text-[13px] font-bold uppercase tracking-[0.14em] text-white">{assessment.listTitle}</p>
+              <ul className="mt-5 space-y-3.5">
+                {assessment.points.map((point) => (
+                  <li key={point} className="flex items-start gap-3 text-[15.5px] leading-snug text-white/80">
+                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#d0f438] text-[#0b1020]">
+                      <Check className="h-3 w-3" strokeWidth={3} aria-hidden="true" />
+                    </span>
+                    {point}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-6 border-t border-white/10 pt-5 text-[15.5px] leading-relaxed text-white/70">
+                {assessment.closing}
+              </p>
+            </div>
           </div>
         </div>
       </div>
@@ -136,12 +148,18 @@ export function Closing() {
           </p>
         ))}
         <p className="mt-8 font-display text-[20px] font-semibold text-white">{closing.kicker}</p>
-        <div className="mt-8">
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
           <Link
             href={closing.primaryCta.href}
             className="inline-block rounded-[12px] bg-[#d0f438] px-10 py-4 text-[16px] font-semibold text-gray-900 shadow-[0_20px_50px_-20px_rgba(208,244,56,0.6)] transition-all duration-300 hover:-translate-y-0.5 hover:brightness-105"
           >
             {closing.primaryCta.label}
+          </Link>
+          <Link
+            href={closing.secondaryCta.href}
+            className="inline-block rounded-[12px] border border-white/20 px-10 py-4 text-[16px] font-semibold text-white transition-all duration-300 hover:border-white/40 hover:bg-white/5"
+          >
+            {closing.secondaryCta.label}
           </Link>
         </div>
       </div>
