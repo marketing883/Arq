@@ -5,7 +5,7 @@
 export const hero = {
   heading: "Enterprise AI with governance built in. Trusted by regulated industries, ready for every business.",
   paragraphs: [
-    "AI is reshaping how enterprises operate, compete, and create value. ArqAI helps organizations turn this shift into enterprise-wide transformation—with intelligent solutions that move beyond experimentation and create lasting business impact.",
+    "AI is reshaping how enterprises operate, compete, and create value. ArqAI helps organizations turn this shift into enterprise-wide transformation, with intelligent solutions that move beyond experimentation and create lasting business impact.",
     "We combine enterprise AI, agentic automation, and deep engineering expertise to help organizations transform operations, rethink processes, accelerate innovation, and unlock new opportunities for growth.",
   ],
   primaryCta: { label: "Explore ArqAI", href: "#introducing-arqai" },
@@ -39,7 +39,7 @@ export const acceleratorsSection = {
   lead: "Not every business challenge needs to start from scratch.",
   paragraphs: [
     "ArqAI Accelerators are purpose-built AI frameworks designed around recurring enterprise and industry challenges. They combine reusable AI agents, integrations, business logic, and governance controls into configurable solutions that can be adapted to your systems, data, and operating requirements.",
-    "They help reduce development effort, accelerate implementation, and bring proven solution patterns closer to production— giving enterprises a practical starting point for transformation without forcing them to replace the systems they already rely on.",
+    "They help reduce development effort, accelerate implementation, and bring proven solution patterns closer to production, giving enterprises a practical starting point for transformation without forcing them to replace the systems they already rely on.",
   ],
   approachesTitle: "Two approaches. One adaptable foundation.",
   vertical: {
@@ -101,10 +101,10 @@ export const fabric = {
   eyebrow: "The ArqAI Operating Fabric",
   heading: "The Foundation That Makes Enterprise Transformation Possible.",
   intro:
-    "The ArqAI Operating Fabric is our defining differentiator—a unified foundation that connects AI intelligence with enterprise data, applications, workflows, and governance. It brings together the essential components required to build, deploy, manage, and scale AI across complex business environments.",
+    "The ArqAI Operating Fabric is our defining differentiator: a unified foundation that connects AI intelligence with enterprise data, applications, workflows, and governance. It brings together the essential components required to build, deploy, manage, and scale AI across complex business environments.",
   layersLead: "It connects four essential layers:",
   layers: [
-    { no: "01", title: "Workflow Intelligence", body: "Understand how work moves across the enterprise—its decisions, handoffs, data, exceptions, and performance measures." },
+    { no: "01", title: "Workflow Intelligence", body: "Understand how work moves across the enterprise: its decisions, handoffs, data, exceptions, and performance measures." },
     { no: "02", title: "Governance Plane", body: "Build permissions, policies, approval paths, human review, and audit trails into the way AI operates." },
     { no: "03", title: "Integration Layer", body: "Connect agents and AI workflows to existing enterprise systems, including CRM, ERP, ITSM, data platforms, identity systems, and knowledge bases." },
     { no: "04", title: "Operating Loop", body: "Continuously monitor, evaluate, refine, and expand AI workflows as business requirements and operating conditions change." },
@@ -135,7 +135,7 @@ export const howWeWork = {
   eyebrow: "How We Work",
   heading: "From Business Challenge to Lasting Impact.",
   intro:
-    "We bring strategy, engineering, deployment, and ongoing operations together in one connected approach—helping enterprises move from identifying opportunities to implementing and scaling meaningful change.",
+    "We bring strategy, engineering, deployment, and ongoing operations together in one connected approach, helping enterprises move from identifying opportunities to implementing and scaling meaningful change.",
   steps: [
     { no: "01", title: "Strategy", body: "Understand the business challenge, identify the right workflow, and define the outcomes that matter." },
     { no: "02", title: "Build", body: "Develop the AI solution around your data, systems, technology environment, and governance requirements." },
@@ -144,7 +144,7 @@ export const howWeWork = {
   ],
   assessment: {
     heading: "Start With the ArqAI Blind-Spot Assessment.",
-    subheading: "Identify where AI can transform your business—and what is holding it back.",
+    subheading: "Identify where AI can transform your business, and what is holding it back.",
     paragraphs: [
       "Before investing in another AI initiative, understand where your enterprise is missing opportunities.",
       "The ArqAI Blind-Spot Assessment helps identify process inefficiencies, disconnected workflows, data limitations, and opportunities where AI can create measurable business value.",
